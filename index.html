@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      KodeDasar — Tutorial & Referensi Front-End Lengkap - Tobar Raihan
+    </title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-btn" id="menuBtn" aria-label="Buka menu materi">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <a href="#intro" class="brand" id="brandLink">
+          <span class="brand-mark">&lt;TR/&gt;</span>
+          <span class="brand-name">KodeDasar</span>
+        </a>
+        <nav class="tabs" id="catTabs" aria-label="Kategori belajar">
+          <button class="tab active" data-cat="html">HTML</button>
+          <button class="tab" data-cat="css">CSS</button>
+          <button class="tab" data-cat="js">JavaScript</button>
+          <button class="tab" data-cat="project">Proyek Mini</button>
+          <button class="tab" data-cat="ref">Referensi A-Z</button>
+        </nav>
+      </div>
+      <div class="topbar-right">
+        <div class="search-box">
+          <svg
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Cari tag, properti, materi..."
+            autocomplete="off"
+          />
+        </div>
+        <div class="progress-pill" id="progressText" title="Progres belajar">
+          0 / 33
+        </div>
+        <button
+          class="sync-btn"
+          id="openSyncBtn"
+          title="Sinkronisasi progres ke device lain"
+        >
+          Sync
+        </button>
+      </div>
+    </header>
+
+    <div class="backdrop" id="backdrop"></div>
+
+    <div
+      class="modal-backdrop hidden"
+      id="syncModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="syncModalTitle"
+    >
+      <div class="modal-box">
+        <div class="modal-head">
+          <h2 id="syncModalTitle">Sync Progres Lintas Device</h2>
+          <button
+            class="modal-close"
+            id="closeSyncBtn"
+            aria-label="Tutup dialog sync"
+          >
+            Tutup
+          </button>
+        </div>
+        <p class="modal-desc">
+          Salin kode progres dari device ini untuk dikirim ke HP/laptop lain,
+          atau tempel kode dari device lain tanpa butuh login.
+        </p>
+
+        <div class="sync-group">
+          <div class="sync-label-row">
+            <label for="syncExportCode">Kode Progres Kamu (Export)</label>
+            <button class="btn btn-ghost btn-sm" id="copySyncBtn">
+              Salin Kode
+            </button>
+          </div>
+          <input
+            type="text"
+            id="syncExportCode"
+            class="sync-input mono"
+            readonly
+          />
+        </div>
+
+        <div class="sync-group">
+          <label for="syncImportCode"
+            >Tempel Kode dari Device Lain (Import)</label
+          >
+          <input
+            type="text"
+            id="syncImportCode"
+            class="sync-input mono"
+            placeholder="Contoh: KD1-0700000000-07"
+            autocomplete="off"
+          />
+          <div class="sync-actions">
+            <button class="btn btn-primary" id="mergeSyncBtn">
+              Gabung Progres
+            </button>
+            <button class="btn btn-ghost" id="replaceSyncBtn">
+              Timpa Progres
+            </button>
+          </div>
+        </div>
+
+        <div class="sync-feedback" id="syncFeedback" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar" aria-label="Daftar materi">
+        <div class="sidebar-head">
+          <span id="sidebarTitle">Tutorial HTML</span>
+          <button
+            class="reset-progress"
+            id="resetProgressBtn"
+            title="Reset progres belajar"
+          >
+            Reset
+          </button>
+        </div>
+        <ul class="lesson-list" id="lessonList"></ul>
+      </aside>
+
+      <main class="main" id="mainContent">
+        <section id="lessonView">
+          <div class="lesson-header">
+            <div>
+              <span class="badge" id="lessonBadge">HTML</span>
+              <h1 class="lesson-title" id="lessonTitle">Memuat materi...</h1>
+            </div>
+            <button class="done-btn" id="doneBtn">Tandai Selesai</button>
+          </div>
+
+          <article class="lesson-body" id="lessonBody"></article>
+
+          <section
+            class="checklist-card hidden"
+            id="checklistCard"
+            aria-label="Checklist proyek"
+          >
+            <div class="checklist-head">Target Fitur Proyek</div>
+            <ul class="checklist-items" id="checklistItems"></ul>
+          </section>
+
+          <section class="playground" aria-label="Editor kode interaktif">
+            <div class="playground-head">
+              <div class="playground-title">
+                <span class="dot"></span>
+                <span>Coba Sendiri (Live Editor)</span>
+              </div>
+              <div class="playground-actions">
+                <button class="btn btn-ghost hidden" id="solutionBtn">
+                  Lihat Solusi
+                </button>
+                <button class="btn btn-ghost" id="copyBtn">Salin Kode</button>
+                <button class="btn btn-ghost" id="resetCodeBtn">
+                  Reset Kode
+                </button>
+                <button class="btn btn-primary" id="runBtn">
+                  Jalankan Kode
+                </button>
+              </div>
+            </div>
+            <div class="playground-grid">
+              <div class="editor-pane">
+                <div class="pane-label">Editor (HTML / CSS / JS Asli)</div>
+                <textarea
+                  id="codeEditor"
+                  spellcheck="false"
+                  aria-label="Editor kode"
+                ></textarea>
+              </div>
+              <div class="preview-pane">
+                <div class="pane-label">Hasil Output</div>
+                <iframe
+                  id="previewFrame"
+                  sandbox="allow-scripts allow-modals"
+                  title="Preview hasil kode"
+                ></iframe>
+                <div class="console-box" id="consoleBox">
+                  <div class="console-head">Console / Log</div>
+                  <div class="console-out" id="consoleOut">
+                    Siap dijalankan.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="quiz-card" id="quizCard" aria-label="Latihan singkat">
+            <div class="quiz-label">Cek Pemahaman</div>
+            <p class="quiz-q" id="quizQuestion"></p>
+            <div class="quiz-opts" id="quizOptions"></div>
+            <div class="quiz-feedback" id="quizFeedback"></div>
+          </section>
+
+          <div class="lesson-nav">
+            <button class="btn btn-ghost" id="prevBtn">
+              &larr; Sebelumnya
+            </button>
+            <button class="btn btn-primary" id="nextBtn">
+              Selanjutnya &rarr;
+            </button>
+          </div>
+        </section>
+
+        <section
+          id="refView"
+          class="hidden"
+          aria-label="Kamus referensi A sampai Z"
+        >
+          <div class="lesson-header">
+            <div>
+              <span class="badge">KAMUS SINTAKS ASLI</span>
+              <h1 class="lesson-title">
+                Referensi Lengkap HTML, CSS &amp; JavaScript (A-Z)
+              </h1>
+            </div>
+          </div>
+          <p class="ref-intro">
+            Daftar cepat tag HTML, properti CSS, dan method JavaScript standar
+            internasional. Klik <strong>Coba</strong> untuk langsung menguji
+            contoh kodenya di Live Editor.
+          </p>
+          <div class="ref-controls">
+            <div class="ref-filters" id="refFilters">
+              <button class="chip active" data-lang="all">Semua</button>
+              <button class="chip" data-lang="html">HTML</button>
+              <button class="chip" data-lang="css">CSS</button>
+              <button class="chip" data-lang="js">JavaScript</button>
+            </div>
+            <input
+              type="search"
+              id="refSearchInput"
+              class="ref-search"
+              placeholder="Filter nama tag, properti, atau fungsi..."
+              autocomplete="off"
+            />
+          </div>
+          <div class="table-wrap">
+            <table class="ref-table">
+              <thead>
+                <tr>
+                  <th>Bahasa</th>
+                  <th>Sintaks Asli</th>
+                  <th>Fungsi &amp; Keterangan</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="refTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="lessons.js"></script>
+    <script src="reference.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
