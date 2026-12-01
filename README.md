@@ -16,9 +16,4 @@ Website pembelajaran front-end berbahasa Indonesia dengan sintaks kode asli Baha
 1. Klik tombol **Sync** di pojok kanan atas.
 2. Salin kode singkat berformat `KD1-...` pada bagian **Export**, lalu kirim ke device lain (misalnya lewat pesan pribadi WhatsApp).
 3. Di device tujuan, buka menu **Sync**, tempel kode pada kolom **Import**, lalu pilih **Gabung Progres** (menggabungkan progres kedua device) atau **Timpa Progres**.
-
-## Cara Deploy ke GitHub Pages
-
-1. Buat repository baru di GitHub (misalnya `belajar-frontend`).
-2. Upload seluruh file di dalam folder hasil ekstrak ke root repository (pastikan `index.html` berada di tingkat paling luar).
-3. Buka **Settings** > **Pages** pada repository GitHub, pilih Source: **Deploy from a branch**, branch `main`, folder `/ (root)`, lalu klik **Save**.
+lalu klik **Save**.
